@@ -1,7 +1,7 @@
-### Setup
+## Setup
 Install TeX Live full scheme
 
-#### Install in VSC:
+### Install in VSC:
 install LaTeX Extension
 install LaTeX Workshop Extension
 install LTeX+ Extension
