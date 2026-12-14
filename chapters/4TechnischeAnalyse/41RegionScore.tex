@@ -1,7 +1,3 @@
-\chapter{Technische Analyse}
-
-Diese Arbeit soll betrachten, wie man möglichst gut Energycommunities gruppieren kann. Allerdings erfordert dies eine klare Definition, wie das Ergebnis bewertet wird und was eigentlich gute aufteilung bedeutet. Um das zu formalisieren und damit die Algorithmen vergleichbar zu machen, eignet sich die Definition einer Funktion, dessen Ergebnis normiert eine Zahl zwischen 0 und 1 ist (Region Score). Diese Bewertungsfunktion ermittelt anhand einer klaren Metrik wie gut eine Region gruppiert wurde.
-
 \section{Region Score}
 Dieser Score muss die Anforderungen aus dem vorherigen Kapitel berücksichtigen und mithilfe einer Zahl darstellen wie gut die Auswahl an Gebäuden einer räumlichen Gruppe ähnelt als auch wie gut sie sich energetisch ergänzen. Diese beiden Anforderungen sind teilweise gegensätzlich und können nur vom Nutzer des Algorithmus gewichtet werden. Deshalb wird die Bewertung der Gruppe als gewichtete Summe aus einer energetischen Komponente der Region und einer Distanzkomponente formuliert. Damit lässt sich anhand eines Gewichtes $\omega$ der mathematische Fokus verschieben.
 
@@ -16,9 +12,7 @@ Um zu bestimmen, wie gut räumlich gruppiert wurde, muss zuerst definiert werden
 [Hier fehlt noch die Erläuterung zu Distanzmaßen. Die wird aktuell noch nicht fertig geschrieben]
 % [Begründungwarum sich fpr diesen entschieen wurde]
 
-Zur Berechnung des Distance Scores wird ein relatives Distanzverhältnis genutzt. Das Ziel ist es die Distanzverbesserung zur ungruppierten Region, dem Worst Case, zu bestimmen. Dafür wird zunächst die Gesamtdistanz aller Häuser zu einem gemeinsamen Centroid als Referenzwert bestimmt. Anschließend wird die Distanz der Häuser innerhalb ihrer Gruppe zu ihrem jeweiligen Centroid berechnet und aufsummiert. Diese beiden Werte werden dann ins Verhältnis gesetzt.
-
-Daraus ergibt sich, dass je höher der Score ist, desto besser wurde die Distanz der Häuser minimiert. Der beste Wert gäbe es, wenn jedes Haus seine eigene Gruppe ist.
+Zur Berechnung des Distance Scores wird ein relatives Distanzverhältnis genutzt. Das Ziel ist es die Distanzverbesserung zur ungruppierten Region, dem Worst Case, zu bestimmen. Dafür wird zunächst die Gesamtdistanz aller Häuser zu einem gemeinsamen Centroid als Referenzwert bestimmt. Anschließend wird die Distanz der Häuser innerhalb ihrer Gruppe zu ihrem jeweiligen Centroid berechnet und aufsummiert. Diese beiden Werte werden dann ins Verhältnis gesetzt. Daraus ergibt sich, dass je höher der Score ist, desto besser wurde die Distanz der Häuser minimiert. Der beste Wert gäbe es, wenn jedes Haus seine eigene Gruppe ist.
 
 Der Centroid (räumliche Mittelpunkt) einer Gruppe ($C_G$) wird durch den arithmetischen Mittelwert der Koordinaten ihrer Mitglieder bestimmt:
 
@@ -133,104 +127,4 @@ $R$ & Menge aller Häuser einer Region \\
 $\mathcal{G}_R$ & Menge aller Gruppen innerhalb der Region $R$ \\
 $G$ & Menge aller Häuser in einer Gruppe \\ 
 \end{tabular}
-
-\subsection{Diskussion Alternativen}
-
-Für die Bewertung der Gruppierung sind drei zentrale Fragestellungen zu betrachten:
-\begin{itemize}
-    \item wie die räumliche Qualität einer Gruppierung bewertet werden kann. \newline Im aktuellen Ansatz wird hierfür die euklidische Distanz innerhalb der Gruppen (Intra-Cluster-Distanz, Kompaktheit) betrachtet. Eine alternative Möglichkeit besteht darin, zusätzlich oder stattdessen die Distanz zwischen verschiedenen Gruppen (Inter-Cluster-Distanz, räumliche Trennung) zu berücksichtigen.
-    \item Darüber hinaus stellt sich die Frage, wie die energetische Qualität einer Gruppierung bewertet werden kann. Im aktuellen Ansatz wird hierfür der Autarkiegrad der einzelnen Gruppen betrachtet. 
-    \item Schließlich ist zu bestimmen, wie die beiden Metriken zu einer gemeinsamen Bewertungsgröße kombiniert werden können. Im aktuellen Ansatz werden beide Metriken über eine gewichtete Summe zu einem Gesamtscore zusammengeführt.
-\end{itemize}
-
-
-\section{Gruppierungsalgorithmen}
-An dieser Stelle ist bekannt, wie die Definition einer gut gruppierten Region lautet. Die Herausforderung besteht darin einen Algorithmus zu finden, der diese Aufgabe möglichst gut löst.
-
-\subsection{Brute Force}
-Ein naiver Ansatz ist, alle möglichen Gruppen zu bilden und für jede Konstellation den „Region Score“ zu berechnen. Dadurch findet man garantiert das beste Ergebnis, hat aber viel Rechenaufwand. Um diesen zu bestimmen hift es die Kombinatorik zu betrachten. Damit die Beschreibung einfacher wird, werden die Einschränkung von Req-4 und Req-5 hier außer Acht gelassen. Es gibt also keine maximale Gruppengröße und keine maximale räumliche Ausdehnung für die Gruppen.
-
-Eine Gruppe G kann aus mindestens einem Haus bis hin zu allen Häusern einer Region bestehen. Das macht sie zu einer Teilmenge der Menge an Häusern einer Region H.
-\begin{align}
-    G \subseteq H
-\end{align}
-
-Ein Haus muss immer mindestens einer Gruppe zugeordnet sein, also ist die
-Vereinigung von allen Gruppen wieder die menge H.
-\begin{align}  
-    \bigcup_{i=1}^{k}G_{k} = H
-\end{align}
-
-Eine Gruppe ohne ein Haus ist nicht von Bedeutung und kann somit nicht existieren. Also kann eine Menge G nicht leer sein.
-\begin{align}
-    G \neq \emptyset 
-\end{align}
-
-Ein Haus darf nicht in zwei Gruppen sein, es gilt also
-\begin{align}
-    G_{i} \cap G_{j} = \emptyset, i\neq j
-\end{align}
-
-
-Wenn alle Häuser einer Region einer Gruppe zugeordnet wurden, ergibt das eine "Grouped Region" R. Das ist dann eine Möglichkeit wie man eine Region zu Gruppen sortieren kann. 
-\begin{align}
-    R = \left\{ G1, \dots, Gk \right\} \; mit \; 1 \le k \le |H|
-\end{align}
-
-Jetzt gibt es aber auch viele Möglichkeiten, eine Grouped Region ordnen. Der Verband aller möglichen Grouped Regions $\Pi(H)$ ist also jede denkbare Kombination, wie man eine Region ordnen kann. Für jede davon muss der Region Score ausgerechnet werden. Insgesamt ergibt sich
-\begin{align}
-  \Pi(H) = 
-  \left\{ 
-    \{G_1,\dots,G_k\}
-  \;\middle|\;
-    \begin{array}{ll}
-      k\in\{1,\dots,|H|\}\\
-      G_i\subseteq H & \forall i\in\{1,\dots,k\}\\
-      G_i\neq\emptyset & \forall i\in\{1,\dots,k\}\\
-      G_i\cap G_j=\emptyset & \forall i\neq j\\
-      \displaystyle\bigcup_{i=1}^{k}G_i=H
-    \end{array}
-  \right\}
-\end{align}
-
-Sobald der Score für alle Grouped Regions ausgerechnet wurde, kann der beste ausgewählt werden.
-
-Dieses Verfahren funktioniert gut, wenn die Region bis zu 10 Gebäude beinhaltet, aber bei größeren Anzahlen wird die Rechenzeit zu lange. Das liegt daran, dass die Anzahl an möglichen Grouped Regions mit der Bellzahl wächst. Die Bellzahl $B_n$ gibt die Anzahl aller möglichen Partitionen einer Menge mit $n$ Elementen an. Die ersten Bellzahlen sind:
-
-\begin{center}
-\begin{tabular}{r|r}
-    Anzahl der Gebäude $n$ & Bellzahl $B_n$ \\
-    \hline
-    0  & 1 \\
-    1  & 1 \\
-    2  & 2 \\
-    3  & 5 \\
-    4  & 15 \\
-    5  & 52 \\
-    6  & 203 \\
-    7  & 877 \\
-    8  & 4.140 \\
-    9  & 21.147 \\
-    10 & 115.975 \\
-    11 & 678.570 \\
-    12 & 4.213.597 \\
-    13 & 27.644.437 \\
-    14 & 190.899.322 \\
-    15 & 1.382.958.545
-\end{tabular}
-\end{center}
-
-Das funktioniert auch gut, wenn das betrachtete Gebiet ca 8 Gebäude  [Zeit] hat, aber die diese Zeit wird so explodiert auf eine Weise, dass dieser Brute Force Ansatz nicht für Wohngebiete gar Stadtteile funktionieren wird. Und da laut der Anforderungen auch Gebiete mit Größe [] berechnet werden müssen würde man da xx lange warten. Die [wie heit das nochmal] O() ist bei xx.
-
-Da es sehr viele Verschiedene Algorithmen gibt die Daten Gruppieren die den Rahmen der Abreit sprengen würden werden hier vor allem GRundsättlich andere Ansätze ausprobiert.
-
-Eine Brute Force Methode, bei der alle möglichen Gruppen evaluiert werden.
-2.K-Means als Vertreter eines klassischen Clusterverfahren.
-Hierarchisch Bottom up und Top down
-Genetisches verfahren als vertreter von Zufallsmethoden
-
-\subsection{K-Means}
-\subsection{Hierarchisch}
-\subsection{Genetisch}
-
 
