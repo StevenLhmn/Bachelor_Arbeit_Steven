@@ -44,7 +44,7 @@ install LTeX+ Extension
   },
   "ltex.language": "auto",
 
-## Add to dictionary
+#### Add to dictionary
 Petrit
 Vuthi
 Ähnlichkeitsanalyse
