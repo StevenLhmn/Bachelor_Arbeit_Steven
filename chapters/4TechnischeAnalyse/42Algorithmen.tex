@@ -83,6 +83,23 @@ Eine Brute Force Methode, bei der alle möglichen Gruppen evaluiert werden.
 Hierarchisch Bottom up und Top down
 Genetisches verfahren als vertreter von Zufallsmethoden
 
+\subsection{Cluster-Algorithmen}
+
+Da sich ein exaktes Verfahren, wie der Brute Force Algorithmus, nicht eignet, müssen andere Verfahren in Betracht gezogen werden. Algorithmen die auf Heuristiken basieren eignen sich gut, weil sie gute Lösungen liefern können ohne zu Garantieren, dass die optimale Lösung gefunden wird. Stattdessen können sie aber sehr viel Rechenkomplexität einsparen und die Komplexität besser bewältigen.
+
+Das Finden von räumlich und energetisch optimalen Gruppen, die sich als Energy Communities eignen, kann auch als Clusterproblem betrachtet werden. Um das Problem auf Cluter-Algorithemn zu übertragen, können die Koordinaten und Lastprofile als Vektoren interpretiert werden. Dann werden die nächstgelegenen Häuser räumlich zu Clustern zusammengeführt. 
+Allerdings reicht das nicht für die energetische Betrachtung, denn es sollen nicht möglichst gleiche Last- und Generationsprofiele gruppiert werden, sondern möglichst komplementäre Profile, sodass die innerhalb ihrer Gruppe eine möglichst geringe Residuallast haben. Wie das Problem der Arbeit auf auf Cluster-Algorithmen abgebildet werden kann und wie die jeweiligen Verfahren funktionieren, soll im Folgenden betrachtet werden.
+
 \subsection{K-Means}
+
+K-Means ist eins der am weitesten verbreiteten Clusteralgorithmen. Es basiert auf der zuordnung jedes HAuses zu ihrem nächstgelegenden Gruppenmittelpunk (Centroid). Zu beginn werden zufällige Centroide gewählt und in jeder Iteration in die Mitte ihres Clusters bewegt. Dadurch verschieben sich die cluster zu den Mittelpunkten von Datenhäufungen. 
+
+Die Schwächen des Algorithmusligen in der Tendenz in lokalen Opima hängenbleiben. Außerdem können nur kugelförmige Cluster richtig gebildet werden. 
+
+Allerdings ist der Algorithmus linear in der Zeitkomplexität bezüglich der Anzahl der Datenpunkte. Dadurch kann er gut mit vielen Häusern umgehen.
+
+Die 
+
+
 \subsection{Hierarchisch}
 \subsection{Genetisch}
