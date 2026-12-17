@@ -90,15 +90,23 @@ Da sich ein exaktes Verfahren, wie der Brute Force Algorithmus, nicht eignet, m�
 Das Finden von räumlich und energetisch optimalen Gruppen, die sich als Energy Communities eignen, kann auch als Clusterproblem betrachtet werden. Um das Problem auf Cluter-Algorithemn zu übertragen, können die Koordinaten und Lastprofile als Vektoren interpretiert werden. Dann werden die nächstgelegenen Häuser räumlich zu Clustern zusammengeführt. 
 Allerdings reicht das nicht für die energetische Betrachtung, denn es sollen nicht möglichst gleiche Last- und Generationsprofiele gruppiert werden, sondern möglichst komplementäre Profile, sodass die innerhalb ihrer Gruppe eine möglichst geringe Residuallast haben. Wie das Problem der Arbeit auf auf Cluster-Algorithmen abgebildet werden kann und wie die jeweiligen Verfahren funktionieren, soll im Folgenden betrachtet werden.
 
+Beim Betachten der Laufzeitkomplexität wird gängigerweise die groß O notation verwendet%%TODO proof
+, mit den Variablen:
+• n: Anzahl der Datenpunkte
+• k: Anzahl der Cluster (Zentroide)
+• d: Anzahl der Dimensionen (Features)
+• t: Anzahl der Iterationen bis zur Konvergenz (bzw. festes Limit)
+
 \subsection{K-Means}
 
-K-Means ist eins der am weitesten verbreiteten Clusteralgorithmen. Es basiert auf der zuordnung jedes HAuses zu ihrem nächstgelegenden Gruppenmittelpunk (Centroid). Zu beginn werden zufällige Centroide gewählt und in jeder Iteration in die Mitte ihres Clusters bewegt. Dadurch verschieben sich die cluster zu den Mittelpunkten von Datenhäufungen. 
+K-Means ist eins der am weitesten verbreiteten Clusteralgorithmen. %%TODO proof?
+Es basiert auf der zuordnung jedes HAuses zu ihrem nächstgelegenden Gruppenmittelpunk (Centroid). Zu beginn werden zufällige Centroide gewählt und in jeder Iteration in die Mitte ihres Clusters bewegt. Dadurch verschieben sich die Cluster zu den Mittelpunkten von Datenhäufungen. 
 
 Die Schwächen des Algorithmusligen in der Tendenz in lokalen Opima hängenbleiben. Außerdem können nur kugelförmige Cluster richtig gebildet werden. 
 
-Allerdings ist der Algorithmus linear in der Zeitkomplexität bezüglich der Anzahl der Datenpunkte. Dadurch kann er gut mit vielen Häusern umgehen.
+Allerdings ist der Algorithmus linear in der Zeitkomplexität bezüglich der Anzahl der Datenpunkte. Er wird mit O(n*k*d) beziffert. Also ist die Laufzeit abhängig linear abhängig von der Anzahl der Häuser, dieser Größe der räumlichen Dimensionen (2) und der Anzahl an gesuchter Cluster. Dadurch kann er gut mit vielen Häusern umgehen.
 
-Die 
+Das görßte Problem stellt sich aber durch die Einschränkung, dass der Algorithmus beim versetzten der Centroide die euklidische Distanz benutzt und keine einfach austauschbare Bewertungsfunktion nutzt. Dadurch lassen sich die Häuser nur räumlich gruppieren. Für die energetische Betrachtung müsste der Algorithmus stark angepasst werden. Somit kann wird K-Measn als effiziente Grundlage genutzt um die Verbesserung zu beziffern, wenn man nur räumlich gruppiert.  %% Falls hier der ALgorithmus angepasst werden soll, muss es bei dem Zuordnungsschritt bie distanz und residuallast betrachten als auch beim neuen Centroid berechnen muss dem Centroid die differenz der Residuallast mitgeteilt werden. ENtwerde pro achse oder gesamt
 
 
 \subsection{Hierarchisch}
