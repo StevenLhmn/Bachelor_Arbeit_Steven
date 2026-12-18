@@ -74,9 +74,19 @@ Dieses Verfahren funktioniert gut, wenn die Region bis zu 10 Gebäude beinhaltet
 \end{tabular}
 \end{center}
 
-Das funktioniert auch gut, wenn das betrachtete Gebiet ca 8 Gebäude  [Zeit] hat, aber die diese Zeit wird so explodiert auf eine Weise, dass dieser Brute Force Ansatz nicht für Wohngebiete gar Stadtteile funktionieren wird. Und da laut der Anforderungen auch Gebiete mit Größe [] berechnet werden müssen würde man da xx lange warten. Die obereLaufzeitabschätzung liegt damit bei O(n!) ist bei xx.
+Das funktioniert auch gut, wenn das betrachtete Gebiet ca 8 Gebäude  % TODO [Zeit]
+hat, aber die diese Zeit wird so explodiert auf eine Weise, dass dieser Brute Force Ansatz nicht für Wohngebiete gar Stadtteile funktionieren wird. Und da laut der Anforderungen auch Gebiete mit Größe [] berechnet werden müssen würde man da xx lange warten. Die obere Laufzeitabschätzung liegt damit bei O(n!) ist bei xx.
 
-Da es sehr viele Verschiedene Algorithmen gibt die Daten Gruppieren die den Rahmen der Abreit sprengen würden werden hier vor allem GRundsättlich andere Ansätze ausprobiert.
+Beim Betachten der Laufzeitkomplexität wird gängigerweise die groß O Notation verwendet%%TODO proof
+, mit den Variablen:
+\begin{itemize}
+  \item n: Anzahl der Datenpunkte
+  \item k: Anzahl der Cluster (Zentroide)
+  \item d: Anzahl der Dimensionen (Features)
+  \item t: Anzahl der Iterationen bis zur Konvergenz (bzw. festes Limit)
+\end{itemize}
+
+Da es sehr viele Verschiedene Algorithmen gibt die Daten Gruppieren die den Rahmen der Abreit sprengen würden werden hier vor allem grundsätzlich andere Ansätze ausprobiert.
 
 Eine Brute Force Methode, bei der alle möglichen Gruppen evaluiert werden.
 2.K-Means als Vertreter eines klassischen Clusterverfahren.
@@ -88,32 +98,26 @@ Genetisches verfahren als vertreter von Zufallsmethoden
 Da sich ein exaktes Verfahren, wie der Brute Force Algorithmus, nicht eignet, müssen andere Verfahren in Betracht gezogen werden. Algorithmen die auf Heuristiken basieren eignen sich gut, weil sie gute Lösungen liefern können ohne zu Garantieren, dass die optimale Lösung gefunden wird. Stattdessen können sie aber sehr viel Rechenkomplexität einsparen und die Komplexität besser bewältigen.
 
 Das Finden von räumlich und energetisch optimalen Gruppen, die sich als Energy Communities eignen, kann auch als Clusterproblem betrachtet werden. Um das Problem auf Cluter-Algorithemn zu übertragen, können die Koordinaten und Lastprofile als Vektoren interpretiert werden. Dann werden die nächstgelegenen Häuser räumlich zu Clustern zusammengeführt. 
-Allerdings reicht das nicht für die energetische Betrachtung, denn es sollen nicht möglichst gleiche Last- und Generationsprofiele gruppiert werden, sondern möglichst komplementäre Profile, sodass die innerhalb ihrer Gruppe eine möglichst geringe Residuallast haben. Wie das Problem der Arbeit auf auf Cluster-Algorithmen abgebildet werden kann und wie die jeweiligen Verfahren funktionieren, soll im Folgenden betrachtet werden.
+Allerdings reicht das nicht für die energetische Betrachtung, denn es sollen zwar räumlich möglichst dichte Gruppen gebildet werden, aber energetisch sollen die Last- und Generationsprofiele möglichst ungleich gruppiert werden. Es werden also möglichst komplementäre Profile gesucht, sodass die innerhalb ihrer Gruppe eine möglichst geringe Residuallast haben. Wie dieses Problem auf Cluster-Algorithmen abgebildet werden kann und wie die jeweiligen Verfahren funktionieren, soll im Folgenden betrachtet werden.
 
-Beim Betachten der Laufzeitkomplexität wird gängigerweise die groß O notation verwendet%%TODO proof
-, mit den Variablen:
-• n: Anzahl der Datenpunkte
-• k: Anzahl der Cluster (Zentroide)
-• d: Anzahl der Dimensionen (Features)
-• t: Anzahl der Iterationen bis zur Konvergenz (bzw. festes Limit)
 
 \subsection{K-Means}
 
 K-Means ist eins der am weitesten verbreiteten Clusteralgorithmen. %%TODO proof?
-Es basiert auf der zuordnung jedes HAuses zu ihrem nächstgelegenden Gruppenmittelpunk (Centroid). Zu beginn werden zufällige Centroide gewählt und in jeder Iteration in die Mitte ihres Clusters bewegt. Dadurch verschieben sich die Cluster zu den Mittelpunkten von Datenhäufungen. 
+Es basiert auf der zuordnung jedes Hauses zu ihrem nächstgelegenden Gruppenmittelpunk (Zentoid). Zu beginn werden zufällige Zentoide gewählt und in jeder Iteration in die Mitte ihres Clusters bewegt. Dadurch verschieben sich die Cluster zu den Mittelpunkten von Datenhäufungen. 
 
 Die Schwächen des Algorithmusligen in der Tendenz in lokalen Opima hängenbleiben. Außerdem können nur kugelförmige Cluster richtig gebildet werden. 
 
 Allerdings ist der Algorithmus linear in der Zeitkomplexität bezüglich der Anzahl der Datenpunkte. Er wird mit O(n*k*d) beziffert. Also ist die Laufzeit abhängig linear abhängig von der Anzahl der Häuser, dieser Größe der räumlichen Dimensionen (2) und der Anzahl an gesuchter Cluster. Dadurch kann er gut mit vielen Häusern umgehen.
 
-Das görßte Problem stellt sich aber durch die Einschränkung, dass der Algorithmus beim versetzten der Centroide die euklidische Distanz benutzt und keine einfach austauschbare Bewertungsfunktion nutzt. Dadurch lassen sich die Häuser nur räumlich gruppieren. Für die energetische Betrachtung müsste der Algorithmus stark angepasst werden. Somit kann wird K-Measn als effiziente Grundlage genutzt um die Verbesserung zu beziffern, wenn man nur räumlich gruppiert.  %% Falls hier der ALgorithmus angepasst werden soll, muss es bei dem Zuordnungsschritt bie distanz und residuallast betrachten als auch beim neuen Centroid berechnen muss dem Centroid die differenz der Residuallast mitgeteilt werden. ENtwerde pro achse oder gesamt
+Das görßte Problem stellt sich aber durch die Einschränkung, dass der Algorithmus beim versetzten der Zentoide die euklidische Distanz benutzt und keine einfach austauschbare Bewertungsfunktion nutzt. Dadurch lassen sich die Häuser nur räumlich gruppieren. Für die energetische Betrachtung müsste der Algorithmus stark angepasst werden. Somit kann wird K-Measn als effiziente Grundlage genutzt um die Verbesserung zu beziffern, wenn man nur räumlich gruppiert.  %% Falls hier der ALgorithmus angepasst werden soll, muss es bei dem Zuordnungsschritt bie distanz und residuallast betrachten als auch beim neuen Zentoid berechnen muss dem Zentoid die differenz der Residuallast mitgeteilt werden. ENtwerde pro achse oder gesamt
 
 
 \subsection{Hierarchisch}
 
-Eine weitere Weise Cluster zu bilden bieteten Hierariche Verfahren. Es gibt das Bottom Up und das Top-Down Verfahren. In unserem Fall betrachten wir das Bottom Up Verfahren, das sich auch agglomeratives Clustering nennt. %%TODO proof and why we use it
+Eine weitere Variante Cluster zu bilden bieten hierarchische Verfahren. Es gibt das Bottom Up und das Top-Down Verfahren. In unserem Fall betrachten wir das Bottom Up Verfahren, das sich agglomerative Clusteranalyse nennt. %%TODO proof and why we use it
 
-Der Grundgedanke beim agglomerativen Clustering ist dass man immer am besten passenden Punkte zu einem Cluster zusammenführt. Falls ein Cluster mit einem Punkt am besten zusammenpasst, werden diese zu einem Cluster kombiniert. Dadurch fängt der Algorithmus mit mit so vielen Clustern an wie es Punkte gibt und endet bei der Gewünschten menge oder einer Schlussbedingung. 
+Der Grundgedanke der agglomerativen Clusteranalyse ist, dass schrittweise die am besten passenden Punkte zu einem Cluster zusammenführt werden. Falls ein Cluster mit einem Punkt am besten zusammenpasst, werden diese zu einem Cluster kombiniert. Dadurch fängt der Algorithmus mit mit so vielen Clustern an wie es Punkte gibt und endet bei der Gewünschten menge oder einer Schlussbedingung. 
 
 Es gibt vier Phasen %% TODO erkläre und schema
 
